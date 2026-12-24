@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+
+# généré par mapn-convert à partir de gpx/
+public/data/
+
+.env*
+.vercel
+*.tsbuildinfo
+npm-debug.log*
