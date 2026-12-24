@@ -1,8 +1,8 @@
 import type { EventConfig } from "mapn";
 
 const config: EventConfig = {
-  title: "Rando Spézet 2026",
-  description: "Visualisation des tracés de la rando de Spézet 2026",
+  title: "Rando Spézet",
+  description: "Visualisation des tracés de la rando de Spézet",
   types: {
     vtt: {
       label: "VTT",
