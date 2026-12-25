@@ -1,6 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "hostRules": [
+    { "hostType": "github-tags", "matchHost": "api.github.com", "token": "{{ secrets.MAPN_TOKEN }}" },
+    { "hostType": "npm", "matchHost": "github.com", "token": "{{ secrets.MAPN_TOKEN }}" }
+  ],
   "packageRules": [
     { "matchPackageNames": ["*"], "enabled": false },
     { "matchDepNames": ["mapn"], "enabled": true },
