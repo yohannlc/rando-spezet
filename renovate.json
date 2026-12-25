@@ -1,0 +1,9 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    { "matchPackageNames": ["*"], "enabled": false },
+    { "matchDepNames": ["mapn"], "enabled": true },
+    { "matchDepNames": ["mapn"], "matchUpdateTypes": ["minor", "patch"], "automerge": true }
+  ]
+}
