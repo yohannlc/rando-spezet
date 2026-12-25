@@ -1,0 +1,52 @@
+name: Mettre à jour le lockfile de Renovate
+
+# Renovate ne peut pas régénérer package-lock.json : npm n'a pas accès au dépôt
+# privé mapn chez lui. Cette action le fait sur les branches qu'il crée.
+on:
+  push:
+    branches: ["renovate/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      # Sans persist-credentials: false, git enverrait le jeton de ce dépôt à
+      # mapn à la place du nôtre.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Régénérer package-lock.json
+        env:
+          MAPN_TOKEN: ${{ secrets.MAPN_TOKEN }}
+        run: |
+          if [ -z "$MAPN_TOKEN" ]; then
+            echo "Secret MAPN_TOKEN manquant (Settings > Secrets and variables > Actions)" >&2
+            exit 1
+          fi
+          url="https://x-access-token:${MAPN_TOKEN}@github.com/"
+          export GIT_CONFIG_COUNT=3
+          export GIT_CONFIG_KEY_0="url.${url}.insteadOf" GIT_CONFIG_VALUE_0="ssh://git@github.com/"
+          export GIT_CONFIG_KEY_1="url.${url}.insteadOf" GIT_CONFIG_VALUE_1="git@github.com:"
+          export GIT_CONFIG_KEY_2="url.${url}.insteadOf" GIT_CONFIG_VALUE_2="https://github.com/"
+          npm install --package-lock-only --ignore-scripts
+
+      - name: Commiter le lockfile s'il a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile déjà à jour"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Met à jour package-lock.json" -- package-lock.json
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "HEAD:${GITHUB_REF_NAME}"

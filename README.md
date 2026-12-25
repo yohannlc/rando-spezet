@@ -22,7 +22,7 @@ mapn est privé, Vercel a besoin d'un jeton pour le lire.
 1. Sur GitHub : Settings → Developer settings → Fine-grained personal access
    tokens. Accès au seul dépôt `mapn`, permission **Contents : Read-only**.
 2. Dans le projet Vercel, ajouter les variables d'environnement
-   `GITHUB_TOKEN` (ce jeton) et `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`.
+   `MAPN_TOKEN` (ce jeton) et `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`.
 
 `vercel.json` fait installer les dépendances par `vercel-install.sh`, qui se sert
 du jeton. Le jeton a une date d'expiration : une fois passée, les déploiements
